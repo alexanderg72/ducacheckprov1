@@ -1,0 +1,462 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - DUCA CHECK PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #0d52a1; /* Azul del botón y acentos */
+            --dark-blue: #092a54; /* Azul oscuro del fondo y textos */
+            --text-dark: #222222;
+            --text-gray: #666666;
+            --border-color: #e0e0e0;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .login-layout {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            background-color: var(--dark-blue);
+            background-image: url('img/fondo-puerto.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Capa oscura sobre la imagen de fondo para que resalte el panel */
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(9, 42, 84, 0.4) 0%, rgba(9, 42, 84, 0.85) 100%);
+            z-index: 1;
+        }
+
+        /* --- PANEL IZQUIERDO (BLANCO EN DIAGONAL) --- */
+        .left-panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%; /* Ancho del panel blanco */
+            height: 100%;
+            background-color: #ffffff;
+            clip-path: polygon(0 0, 100% 0, 65% 100%, 0% 100%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            padding: 5% 8%;
+            box-sizing: border-box;
+        }
+
+        .logo img {
+            width: 250px;
+            margin-bottom: 40px;
+        }
+
+        /* Título DUCA CHECK PRO */
+        .brand-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 0.9;
+            color: var(--dark-blue);
+            margin: 0 0 20px 0;
+            letter-spacing: -2px;
+        }
+
+            .brand-title .pro-badge {
+                display: inline-block;
+                background-color: var(--primary-blue);
+                color: white;
+                font-size: 2rem;
+                padding: 5px 15px;
+                border-radius: 8px;
+                vertical-align: middle;
+                margin-left: 10px;
+            }
+
+        .brand-description {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 350px;
+            line-height: 1.5;
+            margin-bottom: 40px;
+        }
+
+            .brand-description strong {
+                color: var(--primary-blue);
+            }
+
+        /* Lista de características */
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--dark-blue);
+        }
+
+        .feature-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 50%;
+            margin-right: 15px;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+        }
+
+        /* --- NUEVO: SECCIÓN DE CERTIFICACIONES --- */
+        .certifications-section {
+            margin-top: auto; /* Empuja los logos hacia abajo */
+            padding-top: 20px;
+            padding-right: 35%; /* Evita que los logos se salgan del corte diagonal */
+        }
+
+            .certifications-section p {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 0.85rem;
+                color: var(--text-gray);
+                font-weight: 700;
+                margin-bottom: 12px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+        .cert-logos-container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+            .cert-logos-container img {
+                height: 45px; /* Altura ajustada para los logos */
+                object-fit: contain;
+                filter: grayscale(100%) opacity(0.7); /* Efecto elegante inicial */
+                transition: all 0.3s ease;
+            }
+
+                .cert-logos-container img:hover {
+                    filter: grayscale(0%) opacity(1); /* Toman color al pasar el cursor */
+                    transform: scale(1.05);
+                }
+
+        /* --- PANEL DERECHO (LOGIN CARD) --- */
+        .right-panel {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 400px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+            .login-card h2 {
+                font-family: 'Montserrat', sans-serif;
+                color: var(--dark-blue);
+                text-align: center;
+                margin-top: 0;
+                margin-bottom: 30px;
+                font-size: 1.8rem;
+            }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+            .input-group i.icon-left {
+                position: absolute;
+                left: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #a0aab5;
+                font-size: 1.1rem;
+            }
+
+            .input-group input {
+                width: 100%;
+                padding: 15px 15px 15px 45px;
+                border: 1px solid var(--border-color);
+                border-radius: 6px;
+                font-size: 1rem;
+                font-family: 'Inter', sans-serif;
+                box-sizing: border-box;
+                outline: none;
+                transition: border-color 0.3s ease;
+            }
+
+                .input-group input:focus {
+                    border-color: var(--primary-blue);
+                }
+
+            .input-group i.icon-right {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #a0aab5;
+                cursor: pointer;
+            }
+
+        .btn-login {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-bottom: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+
+            .btn-login:hover {
+                background-color: #0b4180;
+            }
+
+        .forgot-link {
+            display: block;
+            text-align: center;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+            .forgot-link:hover {
+                text-decoration: underline;
+            }
+
+        /* --- FOOTER FLOTANTE --- */
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            z-index: 3;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+            .footer p {
+                font-family: 'Montserrat', sans-serif;
+                margin-bottom: 15px;
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+            }
+
+                .footer p strong {
+                    color: #2196F3;
+                }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 15px;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive basico para pantallas pequeñas */
+        @media (max-width: 1024px) {
+            .left-panel {
+                width: 65%;
+                clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+            }
+
+            .certifications-section {
+                padding-right: 20%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .left-panel {
+                display: none;
+            }
+            /* Ocultar panel en móviles para mostrar solo el login */
+            .right-panel {
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 90%;
+                max-width: 400px;
+            }
+
+            .bg-overlay {
+                background: rgba(9, 42, 84, 0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-layout">
+        <div class="bg-overlay"></div>
+
+        <div class="left-panel">
+            <div class="logo">
+                <img src="img/ASIMEX LOGO2.jpeg" alt="ASIMEX Logo">
+            </div>
+            <h1 class="brand-title">
+                ASIMEX<br>API <span class="Pro-badge"></span>
+            </h1>
+            <h2 class="brand-title" style="font-size: 24px; color: darkred;">
+                ASIMEX PROYECT INTELIGENT <span class="Pro-badge"></span>
+            </h2>
+
+            <ul class="features-list">
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    VALIDA CON<br>PRECISIÓN
+                </li>
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fa-regular fa-clock"></i></div>
+                    DETECTA ERRORES<br>EN SEGUNDOS
+                </li>
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-file-circle-check"></i></div>
+                    CUMPLIMIENTO<br>NORMATIVO
+                </li>
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-column"></i></div>
+                    MAYOR EFICIENCIA<br>OPERATIVA
+                </li>
+            </ul>
+
+            <!-- NUEVA SECCIÓN DE CERTIFICACIONES -->
+            <div class="certifications-section">
+                <p>Nuestras Certificaciones:</p>
+                <div class="cert-logos-container">
+                    <img src="img/BASC.png" alt="Certificación BASC" title="BASC">
+                    <img src="img/LOGO ISO 2015.png" alt="Certificación ISO 2015" title="ISO 9001:2015">
+                    <img src="img/operador confiable.png" alt="Operador Confiable" title="Operador Confiable">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="right-panel">
+            <div class="login-card">
+                <h2>Iniciar sesión</h2>
+
+                <form onsubmit="event.preventDefault(); login();">
+                    <div class="input-group">
+                        <i class="fa-solid fa-user icon-left"></i>
+                        <input type="text" id="userInput" placeholder="Usuario" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock icon-left"></i>
+                        <input type="password" id="passInput" placeholder="Contraseña" required>
+                        <i class="fa-solid fa-eye-slash icon-right"></i>
+                    </div>
+
+                    <button type="submit" class="btn-login">Iniciar sesión</button>
+                </form>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>CONECTAMOS <strong>TU CARGA</strong> CON EL MUNDO.</p>
+            <div class="footer-icons">
+                <i class="fa-solid fa-truck-fast"></i>
+                <i class="fa-solid fa-ship"></i>
+                <i class="fa-solid fa-plane"></i>
+                <i class="fa-solid fa-train-tram"></i>
+                <i class="fa-solid fa-warehouse"></i>
+            </div>
+            <div class="copyright">
+                © ASIMEX - Todos los derechos reservados.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function login() {
+            const user = document.getElementById('userInput').value;
+            const pass = document.getElementById('passInput').value;
+
+            try {
+                const response = await fetch('/api/Auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ Username: user, Password: pass })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+
+                    // 1. Extraer datos (manejamos tanto 'rol' como 'Rol')
+                    const token = data.token || data.Token;
+                    const rol = data.rol || data.Rol;
+
+                    console.log("Login exitoso. Rol detectado:", rol);
+
+                    // 2. Guardar en el navegador
+                    localStorage.setItem('jwtToken', token);
+                    localStorage.setItem('userRole', rol);
+
+                    // 3. Redirección Estricta
+                    if (rol === 'Administrador') {
+                        console.log("Redirigiendo a panel de administrador...");
+                        window.location.href = '/admin-dashboard.html';
+                    } else if (rol === 'RRHH') {
+                        console.log("Redirigiendo a panel de Recursos Humanos...");
+                        window.location.href = '/rh-dashboard.html';
+                    } else {
+                        console.log("Redirigiendo a validador de documentos...");
+                        window.location.href = '/index.html';
+                    }
+                } else {
+                    alert("Usuario o contraseña incorrectos");
+                }
+            } catch (error) {
+                console.error("Error en la conexión:", error);
+            }
+        }
+    </script>
+</body>
+</html>
